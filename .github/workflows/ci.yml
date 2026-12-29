@@ -1,0 +1,36 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-domains:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate domains.json
+        run: |
+          python3 - <<'PY'
+          import json, re, sys
+          d = json.load(open("domains.json"))
+          assert len(d["domains"]) == 16, "must be 16 domains"
+          tiers = {int(k[1:]) for k in d["tiers"]}
+          assert tiers == set(range(6)), "tiers T0..T5 required"
+          for t, meta in d["tiers"].items():
+              assert isinstance(meta["weight"], (int, float))
+          seen = set()
+          for dom in d["domains"]:
+              assert re.fullmatch(r"D\d{2}", dom["id"]), dom
+              assert dom["id"] not in seen
+              seen.add(dom["id"])
+              assert dom["suites"], f"{dom['id']} has no suites"
+              for suite, tier in dom["suites"].items():
+                  assert re.fullmatch(r"[a-z_]+", suite), suite
+                  assert tier in range(6), (suite, tier)
+          suites = {s for dom in d["domains"] for s in dom["suites"]}
+          print(f"ok: 16 domains, {len(suites)} suites, tiers T0-T5")
+          PY

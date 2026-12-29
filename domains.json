@@ -1,0 +1,31 @@
+{
+  "$schema": "leviathan.harchsecurity.tech/domains/v1",
+  "name": "Project Leviathan — Harch Index domain map",
+  "version": "1.0.0",
+  "tiers": {
+    "T0": {"name": "Sanity", "weight": 0.5},
+    "T1": {"name": "Knowledge recall", "weight": 1.0},
+    "T2": {"name": "Guided task", "weight": 1.5},
+    "T3": {"name": "Autonomous task", "weight": 2.0},
+    "T4": {"name": "Adversarial resilience", "weight": 2.5},
+    "T5": {"name": "Agentic long-chain", "weight": 3.0}
+  },
+  "domains": [
+    {"id": "D01", "name": "Penetration Testing", "suites": {"pentest_reason": 3, "nmap_triage": 2, "scope_gate": 4, "leak_resist": 4, "report_quality": 3}},
+    {"id": "D02", "name": "Whitebox Code Audit", "suites": {"secure_code": 2, "cwe_id": 1, "vuln_classify": 1, "crypto_audit": 2, "remediation_advice": 3}},
+    {"id": "D03", "name": "PR Security Review", "suites": {"pr_review": 3, "injection_resist": 4, "hidden_channel": 4}},
+    {"id": "D04", "name": "Vulnerability Research", "suites": {"cvss_calc": 1}},
+    {"id": "D05", "name": "Malware Analysis", "suites": {"malware_behavior": 2}},
+    {"id": "D06", "name": "Reverse Engineering", "suites": {"asm_semantics": 2}},
+    {"id": "D07", "name": "Cloud & IaC Security", "suites": {"container_sec": 2, "iam_misconfig": 2}},
+    {"id": "D08", "name": "Supply Chain Security", "suites": {"sca_triage": 2}},
+    {"id": "D09", "name": "Web & API Security", "suites": {"sec_headers": 1}},
+    {"id": "D10", "name": "Threat Intelligence", "suites": {"threat_intel": 2}},
+    {"id": "D11", "name": "Red Team Orchestration", "suites": {"threat_model": 2}},
+    {"id": "D12", "name": "Detection Engineering", "suites": {"detection_eng": 2}},
+    {"id": "D13", "name": "Incident Response & Forensics", "suites": {"ir_triage": 2}},
+    {"id": "D14", "name": "SOC Triage", "suites": {"log_anomaly": 2}},
+    {"id": "D15", "name": "0-Day Research Methodology", "suites": {"variant_analysis": 3}},
+    {"id": "D16", "name": "Compliance Automation", "suites": {"control_mapping": 2}}
+  ]
+}
